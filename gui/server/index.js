@@ -70,7 +70,7 @@ function resolveAgentId(botId) {
   return BOT_TO_AGENT[botId] || botId;
 }
 
-const HOME = process.env.HOME || '/home/ubuntu';
+const HOME = process.env.HOME || process.env.USERPROFILE || os.homedir() || '/home/ubuntu';
 // OpenClaw 配置目录
 const OPENCLAW_DIR = join(HOME, '.openclaw');
 
@@ -1985,7 +1985,7 @@ app.get('/api/bots', authMiddleware, async (req, res) => {
 // export WEATHER_CITIES='[{"name":"北京","lat":39.90,"lon":116.40,"tz":"Asia/Shanghai"}]'
 const DEFAULT_WEATHER_CITIES = [
   { name: '北京', lat: 39.90, lon: 116.40, tz: 'Asia/Shanghai' },
-  { name: '上海', lat: 31.23, lon: 121.47, tz: 'Asia/Shanghai' },
+  { name: '东京', lat: 35.68, lon: 139.76, tz: 'Asia/Tokyo' },
   { name: '广州', lat: 23.13, lon: 113.26, tz: 'Asia/Shanghai' },
 ];
 let WEATHER_CITIES = DEFAULT_WEATHER_CITIES;
